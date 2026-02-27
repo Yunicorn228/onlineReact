@@ -1,0 +1,96 @@
+Example 1
+Task: Buy train tickets from Pembroke Pines to Irvine between $390 and $460, for 3 adults and 4 kids on 2023/08/29.
+Thought: This is a trip ticket request, so select the booking type.
+Action: API.select_booking_type("trip tickets")
+Thought: The user wants train transportation.
+Action: API.select_transportation("train")
+Thought: Set the trip origin to Pembroke Pines.
+Action: location_from = Loc("Pembroke Pines")
+Thought: Apply the origin location.
+Action: API.set_origin(location_from)
+Thought: Set the destination to Irvine.
+Action: location_to = Loc("Irvine")
+Thought: Apply the destination location.
+Action: API.set_destination(location_to)
+Thought: Apply the minimum ticket price $390.
+Action: API.set_min_ticket_price(390)
+Thought: Apply the maximum ticket price $460.
+Action: API.set_max_ticket_price(460)
+Thought: Set number of adults to 3.
+Action: API.set_num_adults(3)
+Thought: Set number of children to 4.
+Action: API.set_num_children(4)
+Thought: Convert the departure date 2023/08/29 into the required Date format.
+Action: departure_date = Date(8, 29, 2023)
+Thought: Apply the departure date.
+Action: API.set_departure_date(departure_date)
+Thought: I have set all applicable constraints; now search.
+Action: API.search()
+
+---
+
+Example 2
+Task: I'm interested in finding train tickets from Sacramento to Augusta for 5 adults and 4 children on November 02, 2022. Can you recommend any options within my budget of 340 per ticket?
+Thought: This is a trip ticket request, so select the booking type.
+Action: API.select_booking_type("trip tickets")
+Thought: The user wants train transportation.
+Action: API.select_transportation("train")
+Thought: Set the trip origin to Sacramento.
+Action: location_from = Loc("Sacramento")
+Thought: Apply the origin location.
+Action: API.set_origin(location_from)
+Thought: Set the destination to Augusta.
+Action: location_to = Loc("Augusta")
+Thought: Apply the destination location.
+Action: API.set_destination(location_to)
+Thought: Set number of adults to 5.
+Action: API.set_num_adults(5)
+Thought: Set number of children to 4.
+Action: API.set_num_children(4)
+Thought: Convert November 02, 2022 into the required Date format.
+Action: departure_date = Date(11, 2, 2022)
+Thought: Apply the departure date.
+Action: API.set_departure_date(departure_date)
+Thought: “Within my budget of 340 per ticket” sets the maximum ticket price.
+Action: API.set_max_ticket_price(340)
+Thought: I have set all applicable constraints; now search.
+Action: API.search()
+
+---
+
+Example 3
+Task: I want to buy a townhouse, mobile or co-op in Pittsburgh with 4 rooms. My budget is $1385000.
+Thought: Start with the listing location.
+Action: API.set_location("Pittsburgh")
+Thought: The user wants to buy (not rent).
+Action: API.set_buy_or_rent("buy")
+Thought: Restrict results to the requested home types.
+Action: API.select_home_type(["Townhouse", "Mobile", "Co-op"])
+Thought: Interpret “4 rooms” as 4 bedrooms for the bed filter.
+Action: API.set_num_beds(4)
+Thought: The budget is a maximum price of $1,385,000.
+Action: API.set_max_price(1385000)
+Thought: I have set all applicable constraints; now search.
+Action: API.search()
+
+---
+
+Example 4
+Task: I'm looking for a land in Pittsburgh with a price range of 465000 to 763000 and at least 1 bedrooms.
+Thought: Start with the listing location.
+Action: API.set_location("Pittsburgh")
+Thought: The user wants to buy (not rent).
+Action: API.set_buy_or_rent("buy")
+Thought: Restrict results to land listings.
+Action: API.select_home_type(["Land"])
+Thought: Apply the minimum price $465,000.
+Action: API.set_min_price(465000)
+Thought: Apply the maximum price $763,000.
+Action: API.set_max_price(763000)
+Thought: Apply “at least 1 bedrooms” as 1 bedroom minimum via the bed filter.
+Action: API.set_num_beds(1)
+Thought: I have set all applicable constraints; now search.
+Action: API.search()
+
+========================================================================
+END OF IN-CONTEXT EXAMPLES
