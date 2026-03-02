@@ -8,18 +8,29 @@ from collections import Counter
 class ToolBenchDataset:
     """Loads ToolBench test.jsonl and function_names.txt."""
 
-    def __init__(self, data_dir="data/toolbench"):
-        names_path = os.path.join(data_dir, "function_names.txt")
+    def __init__(self, data_dir="data/toolbench", neutral=False):
+        orig_path = os.path.join(data_dir, "function_names.txt")
         data_path = os.path.join(data_dir, "test.jsonl")
 
-        with open(names_path) as f:
-            self.tool_names = [l.strip() for l in f if l.strip()]
+        with open(orig_path) as f:
+            orig_names = [l.strip() for l in f if l.strip()]
+
+        self.name_map = None
+        if neutral:
+            neutral_path = os.path.join(data_dir, "function_names_neutral.txt")
+            with open(neutral_path) as f:
+                neutral_names = [l.strip() for l in f if l.strip()]
+            self.name_map = dict(zip(orig_names, neutral_names))
+            self.tool_names = neutral_names
+        else:
+            self.tool_names = orig_names
 
         self.samples = []
         with open(data_path) as f:
             for line in f:
                 rec = json.loads(line.strip())
-                gt_tools = self._parse_gt_tools(rec["completion"][0])
+                gt_tools = self._parse_gt_tools(rec["completion"][0],
+                                                self.name_map)
                 self.samples.append({
                     "prompt": rec["prompt"],
                     "gt_tools": gt_tools,
@@ -27,7 +38,8 @@ class ToolBenchDataset:
                 })
 
     @staticmethod
-    def _parse_gt_tools(completion_str: str) -> Counter:
+    def _parse_gt_tools(completion_str: str,
+                        name_map: dict = None) -> Counter:
         """Extract tool names from a GT completion string and return as a Counter."""
         tools = Counter()
         for line in completion_str.split("\n"):
@@ -40,6 +52,8 @@ class ToolBenchDataset:
             else:
                 func_part = before_paren.strip()
             if func_part:
+                if name_map and func_part in name_map:
+                    func_part = name_map[func_part]
                 tools[func_part] += 1
         return tools
 

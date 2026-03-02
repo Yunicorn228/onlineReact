@@ -19,8 +19,9 @@ parser.add_argument("--max_new_tokens", type=int, default=64)
 parser.add_argument("--alpha", type=float, default=1.0)
 parser.add_argument("--epsilon", type=float, default=0.1)
 parser.add_argument("--eps_lr", type=float, default=0.001)
-parser.add_argument("--warm_start_steps", type=int, default=20)
+parser.add_argument("--warm_start_steps", type=int, default=0)
 parser.add_argument("--no_update", action="store_true")
+parser.add_argument("--neutral", action="store_true")
 parser.add_argument("--no_wandb", action="store_true")
 args = parser.parse_args()
 
@@ -38,11 +39,14 @@ if _DIR not in sys.path:
 # ---- data & prompts ----
 from toolbench_wrapper import ToolBenchDataset, ToolBenchEpisode
 
-dataset = ToolBenchDataset(data_dir=os.path.join(_DIR, "data", "toolbench"))
+dataset = ToolBenchDataset(data_dir=os.path.join(_DIR, "data", "toolbench"),
+                          neutral=args.neutral)
 ACTION_NAMES = list(dataset.tool_names)
 N_ARMS = len(ACTION_NAMES)
 
-with open(os.path.join(_DIR, "prompts", "prompts_toolbench.json")) as f:
+_prompt_file = ("prompts_toolbench_neutral.json" if args.neutral
+                else "prompts_toolbench.json")
+with open(os.path.join(_DIR, "prompts", _prompt_file)) as f:
     prompt_dict = json.load(f)
 BASE_PROMPT = prompt_dict["system"] + prompt_dict["examples"]
 TASK_PREFIX = prompt_dict["task_prefix"]
@@ -187,7 +191,8 @@ def toolbench_episode(sample_idx, to_print=True):
 
         if to_print:
             tag = "HIT" if reward > 0 else "miss"
-            print(f"  Step {i}: {tool_name}  [{tag}]")
+            print(f"  Thought {i}: {thought}")
+            print(f"  Action {i}: {tool_name}  [{tag}]")
         if not ep.valid_arms():
             break
 
@@ -222,6 +227,8 @@ def _build_run_tag():
         p = ["tb", args.mode]
     else:
         p = ["tb", args.mode]
+    if args.neutral:
+        p.append("neutral")
     if args.no_update:
         p.append("noupd")
     return "_".join(p)

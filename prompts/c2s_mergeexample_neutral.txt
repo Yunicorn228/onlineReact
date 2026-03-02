@@ -1,0 +1,96 @@
+Example 1
+Task: Buy train tickets from Pembroke Pines to Irvine between $390 and $460, for 3 adults and 4 kids on 2023/08/29.
+Thought: This is a trip ticket request, so select the booking type.
+Action: A("trip tickets")
+Thought: The user wants train transportation.
+Action: B("train")
+Thought: Set the trip origin to Pembroke Pines.
+Action: location_from = h("Pembroke Pines")
+Thought: Apply the origin location.
+Action: C(location_from)
+Thought: Set the destination to Irvine.
+Action: location_to = h("Irvine")
+Thought: Apply the destination location.
+Action: D(location_to)
+Thought: Apply the minimum ticket price $390.
+Action: E(390)
+Thought: Apply the maximum ticket price $460.
+Action: F(460)
+Thought: Set number of adults to 3.
+Action: G(3)
+Thought: Set number of children to 4.
+Action: H(4)
+Thought: Convert the departure date 2023/08/29 into the required Date format.
+Action: departure_date = g(8, 29, 2023)
+Thought: Apply the departure date.
+Action: I(departure_date)
+Thought: I have set all applicable constraints; now search.
+Action: R()
+
+---
+
+Example 2
+Task: I'm interested in finding train tickets from Sacramento to Augusta for 5 adults and 4 children on November 02, 2022. Can you recommend any options within my budget of 340 per ticket?
+Thought: This is a trip ticket request, so select the booking type.
+Action: A("trip tickets")
+Thought: The user wants train transportation.
+Action: B("train")
+Thought: Set the trip origin to Sacramento.
+Action: location_from = h("Sacramento")
+Thought: Apply the origin location.
+Action: C(location_from)
+Thought: Set the destination to Augusta.
+Action: location_to = h("Augusta")
+Thought: Apply the destination location.
+Action: D(location_to)
+Thought: Set number of adults to 5.
+Action: G(5)
+Thought: Set number of children to 4.
+Action: H(4)
+Thought: Convert November 02, 2022 into the required Date format.
+Action: departure_date = g(11, 2, 2022)
+Thought: Apply the departure date.
+Action: I(departure_date)
+Thought: "Within my budget of 340 per ticket" sets the maximum ticket price.
+Action: F(340)
+Thought: I have set all applicable constraints; now search.
+Action: R()
+
+---
+
+Example 3
+Task: I want to buy a townhouse, mobile or co-op in Pittsburgh with 4 rooms. My budget is $1385000.
+Thought: Start with the listing location.
+Action: S("Pittsburgh")
+Thought: The user wants to buy (not rent).
+Action: T("buy")
+Thought: Restrict results to the requested home types.
+Action: Y(["Townhouse", "Mobile", "Co-op"])
+Thought: Interpret "4 rooms" as 4 bedrooms for the bed filter.
+Action: W(4)
+Thought: The budget is a maximum price of $1,385,000.
+Action: V(1385000)
+Thought: I have set all applicable constraints; now search.
+Action: R()
+
+---
+
+Example 4
+Task: I'm looking for a land in Pittsburgh with a price range of 465000 to 763000 and at least 1 bedrooms.
+Thought: Start with the listing location.
+Action: S("Pittsburgh")
+Thought: The user wants to buy (not rent).
+Action: T("buy")
+Thought: Restrict results to land listings.
+Action: Y(["Land"])
+Thought: Apply the minimum price $465,000.
+Action: U(465000)
+Thought: Apply the maximum price $763,000.
+Action: V(763000)
+Thought: Apply "at least 1 bedrooms" as 1 bedroom minimum via the bed filter.
+Action: W(1)
+Thought: I have set all applicable constraints; now search.
+Action: R()
+
+========================================================================
+END OF IN-CONTEXT EXAMPLES
